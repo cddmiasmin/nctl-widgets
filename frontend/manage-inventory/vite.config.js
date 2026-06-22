@@ -10,4 +10,9 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  base: '/nctl-widgets/manage-inventory/',
+  build: {
+  outDir: '../../dist/manage-inventory',
+  emptyOutDir: true,
+  }
 })
