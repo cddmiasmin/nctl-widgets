@@ -22,13 +22,16 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 
-function ConfirmationDialog ({isContraceptive, link, numberTablets, dateTime, tabletsPerDose, dosesPerDay, whenTake, meals, openDialog, setOpenDialog}) {
+function ConfirmationDialog ({isContraceptive, link, numberTablets, dateTime, tabletsPerDose, dosesPerDay, whenTake, meals, openDialog, setOpenDialog, setStage, continueBeEnabled}) {
 
     return(
-        <Dialog open={openDialog} onOpenChange={setOpenDialog}>
+        <Dialog open={openDialog} onOpenChange={setOpenDialog} >
             <DialogTrigger 
                 render={                             
-                    <Button className='w-56 bg-transparent hover:bg-notion-bg-yellow border border-notion-yellow text-notion-yellow'>
+                    <Button 
+                        className='w-56 bg-transparent hover:bg-notion-bg-yellow border border-notion-yellow text-notion-yellow cursor-pointer'
+                        disabled={continueBeEnabled}
+                    >
                         Continue
                         <FiArrowRight />
                     </Button>
